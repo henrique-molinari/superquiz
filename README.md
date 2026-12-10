@@ -1,0 +1,112 @@
+# superQuis
+
+Quiz multijogador em tempo real. O telão mostra o QR code e o ranking; cada pessoa joga pelo próprio celular, no seu ritmo. Foi dimensionado para 30 jogadores (o limite é 40 por sessão).
+
+![Lobby no telão](docs/capturas/01-lobby.png)
+
+## O que é preciso
+
+- Node.js 22.18 ou mais novo (testado com o 24.19 LTS).
+- Um computador ligado ao telão e celulares na **mesma rede Wi-Fi**.
+
+## Como rodar
+
+```bash
+npm install
+npm start
+```
+
+O terminal mostra dois endereços:
+
+- **Telão:** `http://localhost:3000/host`, aberto no próprio computador.
+- **Celulares:** `http://IP-DA-REDE:3000`, que é o que vai no QR.
+
+## Passo a passo do dono
+
+1. Abra `http://localhost:3000/host` e clique em **Criar sessão**.
+2. Baixe o modelo (`.xlsx` ou `.csv`), escreva as perguntas e envie o arquivo. Se houver erro, a tela lista linha e coluna e nada é importado.
+3. Se quiser, envie imagens para os intervalos.
+4. Clique em **Abrir lobby**. Os jogadores apontam a câmera para o QR, montam o boneco, escrevem o nome e tocam em **Pronto**.
+5. Clique em **Iniciar**. Depois disso ninguém novo entra; quem cair pode voltar.
+6. O jogo termina quando todos terminarem. Se alguém tiver desistido, clique duas vezes em **Encerrar jogo**.
+
+Antes do evento, faça um teste com um celular na rede que vai ser usada.
+
+## Rede e firewall
+
+- **Firewall do Windows:** na primeira execução o Windows pergunta se o Node.js pode receber conexões. Marque a rede em uso (privada ou pública) e permita. Se a pergunta não aparecer, rode em um PowerShell como administrador:
+  ```powershell
+  New-NetFirewallRule -DisplayName "superQuis" -Direction Inbound -Protocol TCP -LocalPort 3000 -Action Allow
+  ```
+- **Redes de escola, empresa ou convidados** costumam impedir que um aparelho enxergue o outro. Se o celular não abrir a página, use um roteador próprio ou o ponto de acesso de um celular.
+- **IP errado no QR** (VPN, várias placas de rede): defina `PUBLIC_URL`.
+
+## Configuração
+
+Copie `.env.example` para `.env`. Todas as variáveis são opcionais.
+
+| Variável | Padrão | Para que serve |
+|---|---|---|
+| `PORT` | 3000 | Porta HTTP |
+| `HOST` | 0.0.0.0 | Interface em que o servidor escuta |
+| `PUBLIC_URL` | IP da rede local | Endereço colocado no QR, por exemplo `https://quiz.exemplo.com` |
+| `FEEDBACK_MS` | 1500 | Tempo da tela de certa/errada |
+| `IMAGEM_MS` | 3000 | Tempo de cada imagem |
+
+Para jogar pela internet, publique o servidor (hospedagem ou túnel com suporte a WebSocket) e defina `PUBLIC_URL`. Esse modo não foi testado, e quem tiver o endereço consegue criar sessões.
+
+## Formato da planilha
+
+Quatro linhas por pergunta, uma por opção:
+
+| PERGUNTA | OPCAO | TEXTO | RESPOSTA |
+|---|---|---|---|
+| Qual é a capital do Brasil? | A | Rio de Janeiro | ERRADA |
+| | B | Brasília | CERTA |
+| | C | São Paulo | ERRADA |
+| | D | Salvador | ERRADA |
+
+- O texto da pergunta vai na primeira linha dela; `PERGUNTA` vazia continua a de cima.
+- Exatamente 4 opções (A a D) e exatamente 1 `CERTA`.
+- De 1 a 200 perguntas; pergunta com até 300 caracteres e opção com até 120.
+- `.xlsx` ou `.csv` (vírgula ou ponto e vírgula, em UTF-8, com ou sem BOM), até 1 MB.
+- Maiúsculas e espaços nas pontas não importam.
+- Nada é calculado: um texto como `=1+1` aparece como está. Em uma célula do Excel que seja uma fórmula de verdade, vale o resultado que o Excel salvou.
+- No Excel, salve o CSV como **CSV UTF-8**.
+
+## Imagens
+
+PNG, JPG, WEBP ou GIF, até 3 MB cada, no máximo 30. O nome começando com número define a posição: `03-festa.png` aparece depois da pergunta 3. Sem número, as imagens se distribuem por igual. Cada envio substitui o conjunto anterior.
+
+## Regras
+
+100 pontos por acerto, desempate pelo menor tempo de resposta, escudo e flecha a cada 3 acertos seguidos. Detalhes em [docs/REGRAS.md](docs/REGRAS.md).
+
+## Limitações
+
+- Tudo fica em memória: **reiniciar o servidor apaga as sessões e a partida em andamento**. Sessão parada por 4 horas é apagada.
+- Não há senha para criar sessões: qualquer pessoa na rede que abra `/host` cria a sua (no máximo 50). Os comandos de cada sessão exigem o segredo guardado no navegador de quem a criou.
+- A sessão do dono fica no navegador: limpar os dados do site faz perder o controle da partida.
+- O nome e o boneco só mudam antes do início.
+
+## Testes
+
+```bash
+npm test            # regras, planilha, servidor, segurança e telas
+npm run typecheck
+npm run carga       # 30 e depois 40 jogadores simulados
+npx playwright install chromium
+npm run test:e2e    # dono e 3 jogadores em navegador; atualiza docs/capturas/
+```
+
+## Organização
+
+```
+src/regras.ts      regras puras (pontos, poderes, ranking)
+src/planilha.ts    leitura e validação
+src/sessao.ts      fluxo do jogo
+src/app.ts         HTTP, upload, QR e WebSocket
+public/js/boneco.js  desenho do boneco, usado no celular e no telão
+```
+
+Licenças das dependências em [docs/LICENCAS_TERCEIROS.md](docs/LICENCAS_TERCEIROS.md).
