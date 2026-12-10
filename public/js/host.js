@@ -1,0 +1,295 @@
+// Tela do dono e telão.
+
+import { h, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
+
+const CHAVE = 'superquis:host';
+const app = document.getElementById('app');
+const faixa = document.getElementById('conexao');
+
+let sessao = lerSessao();
+let conexao = null;
+let sala = null;
+let telaAtual = '';
+let vista = null;
+let enviando = false;
+let retorno = { erros: null, mensagem: '' };
+
+function lerSessao() {
+  try {
+    const s = JSON.parse(localStorage.getItem(CHAVE));
+    return s?.codigo && s?.segredo ? s : null;
+  } catch {
+    return null;
+  }
+}
+
+function telaInicial(mensagem = '') {
+  conexao?.encerrar();
+  conexao = null;
+  sala = null;
+  telaAtual = '';
+  faixa.hidden = true;
+  const criar = h('button', { class: 'botao grande', id: 'criar', onclick: criarSessao }, 'Criar sessão');
+  app.replaceChildren(h('section', { class: 'cartao inicio' },
+    h('h1', { class: 'logo' }, 'superQuis'),
+    h('p', {}, 'Abra esta tela no computador ligado ao telão.'),
+    mensagem && h('p', { class: 'alerta' }, mensagem),
+    criar));
+}
+
+async function criarSessao() {
+  try {
+    const r = await fetch('/api/sessoes', { method: 'POST' });
+    const corpo = await r.json();
+    if (!r.ok) return telaInicial(corpo.erro);
+    sessao = corpo;
+    localStorage.setItem(CHAVE, JSON.stringify(sessao));
+    retorno = { erros: null, mensagem: '' };
+    abrirConexao();
+  } catch {
+    telaInicial('Não foi possível falar com o servidor.');
+  }
+}
+
+function descartarSessao(mensagem) {
+  localStorage.removeItem(CHAVE);
+  sessao = null;
+  telaInicial(mensagem);
+}
+
+function abrirConexao() {
+  conexao?.encerrar();
+  conexao = conectar({
+    ola: () => ({ t: 'host', codigo: sessao.codigo, segredo: sessao.segredo }),
+    aoMudar: (aberta) => { faixa.hidden = aberta; },
+    aoReceber: (m) => {
+      if (m.t === 'sala') { sala = m; desenhar(); }
+      else if (m.t === 'erro') descartarSessao('A sessão anterior não existe mais. Crie outra.');
+      else if (m.t === 'fim-conexao') descartarSessao('A sessão foi encerrada por inatividade.');
+    },
+  });
+}
+
+function desenhar() {
+  const fase = sala.fase === 'preparo' ? 'preparo' : sala.fase;
+  if (fase !== telaAtual) {
+    telaAtual = fase;
+    vista = { preparo: telaPreparo, lobby: telaLobby, jogando: telaJogo, fim: telaFim }[fase]();
+  }
+  vista();
+}
+
+// ---------- preparo ----------
+
+async function enviarArquivos(rota, entrada) {
+  if (!entrada.files.length || enviando) return;
+  const form = new FormData();
+  for (const arquivo of entrada.files) form.append('arquivo', arquivo);
+  enviando = true;
+  retorno = { erros: null, mensagem: 'Enviando…' };
+  vista();
+  try {
+    const r = await fetch(`/api/sessoes/${sessao.codigo}/${rota}`, {
+      method: 'POST', headers: { 'x-segredo': sessao.segredo }, body: form,
+    });
+    const corpo = await r.json();
+    if (corpo.resumo) sala.resumo = corpo.resumo;
+    retorno = { erros: corpo.erros ?? null, mensagem: r.ok ? '' : corpo.erro ?? 'A planilha tem erros; nada foi importado.' };
+  } catch {
+    retorno = { erros: null, mensagem: 'Falha ao enviar o arquivo.' };
+  }
+  enviando = false;
+  entrada.value = '';
+  if (telaAtual === 'preparo') vista();
+}
+
+function telaPreparo() {
+  const resumo = h('p', { id: 'resumo', class: 'resumo' });
+  const mensagem = h('p', { class: 'alerta', id: 'mensagem' });
+  const erros = h('div', { id: 'erros' });
+  const abrir = h('button', { class: 'botao grande', id: 'abrir-lobby', onclick: () => conexao.enviar({ t: 'abrirLobby' }) },
+    'Abrir lobby');
+  const planilha = h('input', {
+    type: 'file', id: 'planilha', accept: '.xlsx,.csv',
+    onchange: () => enviarArquivos('planilha', planilha),
+  });
+  const imagens = h('input', {
+    type: 'file', id: 'imagens', accept: '.png,.jpg,.jpeg,.webp,.gif', multiple: true,
+    onchange: () => enviarArquivos('imagens', imagens),
+  });
+  app.replaceChildren(h('section', { class: 'cartao preparo' },
+    h('h1', { class: 'logo' }, 'superQuis'),
+    h('h2', {}, '1. Baixe o modelo'),
+    h('p', {},
+      h('a', { class: 'botao secundario', href: '/modelos/modelo_perguntas.xlsx', download: true }, 'Modelo .xlsx'), ' ',
+      h('a', { class: 'botao secundario', href: '/modelos/modelo_perguntas.csv', download: true }, 'Modelo .csv')),
+    h('h2', {}, '2. Envie as perguntas'),
+    h('label', { class: 'campo' }, 'Planilha (.xlsx ou .csv, até 1 MB)', planilha),
+    h('h2', {}, '3. Imagens (opcional)'),
+    h('label', { class: 'campo' },
+      'Até 30 imagens de 3 MB (png, jpg, webp, gif). "03-nome.png" aparece depois da pergunta 3.', imagens),
+    resumo, mensagem, erros, abrir));
+
+  return () => {
+    const { perguntas, imagens: total } = sala.resumo;
+    resumo.textContent = perguntas ? `${perguntas} perguntas, ${total} imagens.` : `Nenhuma pergunta carregada. ${total} imagens.`;
+    mensagem.textContent = retorno.mensagem;
+    abrir.disabled = enviando || !perguntas;
+    erros.replaceChildren(...(retorno.erros ? [h('table', { class: 'erros' },
+      h('thead', {}, h('tr', {}, h('th', {}, 'Linha'), h('th', {}, 'Coluna'), h('th', {}, 'Problema'))),
+      h('tbody', {}, retorno.erros.map((e) =>
+        h('tr', {}, h('td', {}, e.linha || '-'), h('td', {}, e.coluna || '-'), h('td', {}, e.mensagem)))))] : []));
+  };
+}
+
+// ---------- listas com reaproveitamento de nós ----------
+
+function lista(contentor, criar, atualizar) {
+  const nos = new Map();
+  return (itens) => {
+    const vistos = new Set();
+    itens.forEach((item, i) => {
+      vistos.add(item.id);
+      let no = nos.get(item.id);
+      if (!no) {
+        no = criar(item);
+        nos.set(item.id, no);
+      }
+      atualizar(no, item, i);
+      if (contentor.children[i] !== no) contentor.insertBefore(no, contentor.children[i] ?? null);
+    });
+    for (const [id, no] of nos) {
+      if (!vistos.has(id)) {
+        no.remove();
+        nos.delete(id);
+      }
+    }
+  };
+}
+
+// ---------- lobby ----------
+
+function telaLobby() {
+  const grade = h('ul', { class: 'grade', id: 'jogadores' });
+  const contagem = h('h2', { id: 'contagem' });
+  const iniciar = h('button', { class: 'botao grande', id: 'iniciar', onclick: () => conexao.enviar({ t: 'iniciar' }) },
+    'Iniciar');
+  app.replaceChildren(h('div', { class: 'lobby' },
+    h('aside', { class: 'cartao convite' },
+      h('h1', { class: 'logo' }, 'superQuis'),
+      h('p', {}, 'Aponte a câmera do celular'),
+      h('img', { class: 'qr', id: 'qr', src: `/qr/${sala.codigo}`, alt: 'QR code para entrar' }),
+      h('p', { class: 'codigo', id: 'codigo' }, sala.codigo),
+      h('p', { class: 'url', id: 'url' }, sala.url),
+      iniciar),
+    h('section', { class: 'plateia' }, contagem, grade)));
+
+  const atualizar = lista(grade,
+    () => h('li', { class: 'jogador' }, avatar(null), h('strong'), h('small')),
+    (no, j) => {
+      atualizarAvatar(no.children[0], j.boneco);
+      no.children[1].textContent = j.nome || '…';
+      no.children[2].textContent = !j.conectado ? 'desconectado' : j.pronto ? 'pronto' : 'escolhendo';
+      no.className = `jogador ${j.pronto ? 'pronto' : ''} ${j.conectado ? '' : 'ausente'}`;
+    });
+
+  return () => {
+    atualizar(sala.jogadores);
+    const prontos = sala.jogadores.filter((j) => j.pronto).length;
+    contagem.textContent = sala.jogadores.length
+      ? `${sala.jogadores.length} na sala, ${prontos} prontos`
+      : 'Esperando jogadores…';
+    grade.dataset.cheia = sala.jogadores.length > 15 ? 'sim' : 'nao';
+    iniciar.disabled = prontos === 0;
+  };
+}
+
+// ---------- jogo ----------
+
+function telaJogo() {
+  const placar = h('ol', { class: 'placar', id: 'placar' });
+  const feed = h('ul', { class: 'feed', id: 'feed' });
+  const situacao = h('p', { class: 'situacao' });
+  let confirmando = null;
+  const encerrar = h('button', {
+    class: 'botao perigo', id: 'encerrar',
+    onclick: () => {
+      if (confirmando) {
+        clearTimeout(confirmando);
+        conexao.enviar({ t: 'encerrar' });
+        return;
+      }
+      encerrar.textContent = 'Clique de novo para encerrar';
+      confirmando = setTimeout(() => {
+        confirmando = null;
+        encerrar.textContent = 'Encerrar jogo';
+      }, 4000);
+    },
+  }, 'Encerrar jogo');
+  app.replaceChildren(h('div', { class: 'jogo' },
+    h('header', {}, h('h1', { class: 'logo' }, 'superQuis'), situacao, encerrar),
+    placar,
+    h('aside', { class: 'cartao' }, h('h2', {}, 'Acontecendo agora'), feed)));
+
+  const atualizar = lista(placar,
+    () => h('li', { class: 'linha' },
+      h('span', { class: 'posicao' }), avatar(null), h('span', { class: 'nome' }),
+      h('span', { class: 'barra' }, h('span')), h('span', { class: 'selo', title: 'Com escudo' }, icone('escudo')),
+      h('span', { class: 'pontos' })),
+    (no, j, i) => {
+      const [posicao, boneco, nome, barra, selo, pontos] = no.children;
+      posicao.textContent = `${i + 1}º`;
+      atualizarAvatar(boneco, j.boneco);
+      nome.textContent = j.nome;
+      barra.firstChild.style.width = `${(100 * j.respondidas) / sala.resumo.perguntas}%`;
+      selo.style.visibility = j.escudo > 0 ? 'visible' : 'hidden';
+      pontos.textContent = j.pontos;
+      no.classList.toggle('terminou', j.terminou);
+      no.classList.toggle('ausente', !j.conectado);
+    });
+
+  return () => {
+    atualizar(sala.jogadores);
+    placar.dataset.muitos = sala.jogadores.length > 10 ? 'sim' : 'nao';
+    const prontos = sala.jogadores.filter((j) => j.terminou).length;
+    situacao.textContent = `${prontos} de ${sala.jogadores.length} terminaram`;
+    feed.replaceChildren(...[...sala.eventos].reverse().map((e) => h('li', {}, e.texto)));
+  };
+}
+
+// ---------- fim ----------
+
+function telaFim() {
+  const podio = h('div', { class: 'podio', id: 'podio' });
+  const demais = h('ol', { class: 'demais', id: 'demais', start: '4' });
+  app.replaceChildren(h('div', { class: sala.jogadores.length > 9 ? 'fim muitos' : 'fim' },
+    h('h1', {}, 'Ranking final'),
+    podio, demais,
+    h('button', { class: 'botao secundario', id: 'nova', onclick: () => descartarSessao('') }, 'Nova sessão')));
+
+  return () => {
+    // Ordem visual: 2º, 1º, 3º.
+    podio.replaceChildren(...[1, 0, 2].filter((i) => sala.jogadores[i]).map((i) => {
+      const j = sala.jogadores[i];
+      return h('div', { class: `degrau lugar${i + 1}` },
+        avatar(j.boneco, 'grande'),
+        h('strong', {}, j.nome),
+        h('span', { class: 'pontos' }, `${j.pontos} pontos`),
+        h('span', {}, formatarTempo(j.tempoMs)),
+        h('div', { class: 'bloco' }, `${i + 1}º`));
+    }));
+    demais.replaceChildren(...sala.jogadores.slice(3).map((j, i) => h('li', {},
+      h('span', { class: 'posicao' }, `${i + 4}º`),
+      avatar(j.boneco),
+      h('span', { class: 'nome' }, j.nome),
+      h('span', { class: 'pontos' }, `${j.pontos} pontos`),
+      h('span', { class: 'tempo' }, formatarTempo(j.tempoMs)))));
+  };
+}
+
+if (sessao) {
+  app.replaceChildren(h('p', { class: 'carregando' }, 'Retomando a sessão…'));
+  abrirConexao();
+} else {
+  telaInicial();
+}
