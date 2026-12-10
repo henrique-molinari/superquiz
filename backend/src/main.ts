@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { criarApp } from './app.ts';
 import { lerConfig, urlPublica } from './config.ts';
 
-const arquivoEnv = fileURLToPath(new URL('../.env', import.meta.url));
+const arquivoEnv = fileURLToPath(new URL('../../.env', import.meta.url));
 if (existsSync(arquivoEnv)) process.loadEnvFile(arquivoEnv);
 
 const config = lerConfig();

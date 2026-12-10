@@ -33,7 +33,7 @@ export interface Opcoes {
 export async function criarApp({ config, relogio, intervaloLimpezaMs = 60_000 }: Opcoes) {
   const app = Fastify({ bodyLimit: 16 * 1024 });
   const sessoes = new Map<string, Sessao>();
-  const publico = fileURLToPath(new URL('../public/', import.meta.url));
+  const publico = fileURLToPath(new URL('../../web/', import.meta.url));
   const porta = () => {
     const endereco = app.server.address();
     return endereco && typeof endereco === 'object' ? endereco.port : config.porta;

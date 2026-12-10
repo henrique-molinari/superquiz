@@ -1,8 +1,8 @@
 // Estado de uma sessão e o fluxo do jogo. Toda decisão é tomada aqui, no servidor.
 
 import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
-import { TEMA_PADRAO, temaValido } from '../public/js/temas.js';
-import { sortearBoneco, validarBoneco, type Boneco } from '../public/js/boneco-opcoes.js';
+import { TEMA_PADRAO, temaValido } from '../../web/js/temas.js';
+import { sortearBoneco, validarBoneco, type Boneco } from '../../web/js/boneco-opcoes.js';
 import {
   escolherPoder, motivoAlvoInvalido, novoCompetidor, ranking, registrarResposta, terminou, usarFlecha,
   type Competidor, type MotivoAlvo, type Poder,

@@ -8,12 +8,12 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "start": "node src/main.ts",
-    "test": "node --test \"test/*.test.ts\"",
+    "start": "node backend/src/main.ts",
+    "test": "node --test \"backend/test/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "node test/e2e/partida.ts",
-    "carga": "node scripts/carga.ts",
-    "modelos": "node scripts/gerar-modelos.ts"
+    "test:e2e": "node backend/test/e2e/partida.ts",
+    "carga": "node backend/scripts/carga.ts",
+    "modelos": "node backend/scripts/gerar-modelos.ts"
   },
   "dependencies": {
     "@fastify/multipart": "^10.1.9",

@@ -102,11 +102,16 @@ npm run test:e2e    # dono e 3 jogadores em navegador; atualiza docs/capturas/
 ## Organização
 
 ```
-src/regras.ts      regras puras (pontos, poderes, ranking)
-src/planilha.ts    leitura e validação
-src/sessao.ts      fluxo do jogo
-src/app.ts         HTTP, upload, QR e WebSocket
-public/js/boneco.js  desenho do boneco, usado no celular e no telão
+backend/src/       servidor: regras, planilha, sessão, HTTP e WebSocket
+backend/test/      testes (inclusive os do front e a partida no navegador)
+backend/scripts/   carga e geração dos modelos
+web/               front-end: telas, estilo, modelos de planilha
+
+backend/src/regras.ts      regras puras (pontos, poderes, ranking)
+backend/src/planilha.ts    leitura e validação
+backend/src/sessao.ts      fluxo do jogo
+backend/src/app.ts         HTTP, upload, QR e WebSocket
+web/js/boneco.js           desenho do boneco, usado no celular e no telão
 ```
 
 Licenças das dependências em [docs/LICENCAS_TERCEIROS.md](docs/LICENCAS_TERCEIROS.md).

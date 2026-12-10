@@ -17,10 +17,10 @@ Para retomar: todas as fases estão concluídas; restam os passos manuais e o qu
 |---|---|---|
 | P1 ambiente | OK | seção AMBIENTE |
 | P2 projeto | OK no Windows e Linux; macOS não verificado | clone limpo + `npm ci`, `npm test`, `npm start` |
-| P3 planilha | OK | `test/planilha.test.ts` |
-| P4 sessão, lobby, QR | OK | `test/servidor.test.ts`; QR decodificado em `test/e2e/partida.ts` |
-| P5 personalização e boneco | OK | `public/js/boneco.js`, `test/telas.test.ts`, `docs/capturas/` |
-| P6 regras | OK | `test/regras.test.ts` |
+| P3 planilha | OK | `backend/test/planilha.test.ts` |
+| P4 sessão, lobby, QR | OK | `backend/test/servidor.test.ts`; QR decodificado em `backend/test/e2e/partida.ts` |
+| P5 personalização e boneco | OK | `web/js/boneco.js`, `backend/test/telas.test.ts`, `docs/capturas/` |
+| P6 regras | OK | `backend/test/regras.test.ts` |
 | P7 imagens | OK | 3 s medidos no servidor (teste) e no navegador (2996 ms) |
 | P8 painel | OK | teste de frequência e `docs/capturas/07-painel.png` |
 | P9 ranking | OK | `docs/capturas/09-podio.png` e `10-final-celular.png` |
@@ -70,6 +70,7 @@ As respostas são escalonadas (30 ms entre jogadores) para o ranking esperado se
 | Sem escolha de poder após a última pergunta; quem termina perde a flecha | Não há "entre perguntas" depois da última |
 | Sem sons, sem animação de pódio e sem Dockerfile | Ordem de corte do orçamento |
 | Paleta por sessão, escolhida pelo dono: 18 pastéis mais o visual original; guardada no servidor e travada ao iniciar | Pedido posterior ao prompt 1. Lista fixa permite testar o contraste de todas |
+| Código separado em `backend/` e `web/`, com um só `package.json` na raiz; o servidor importa de `web/js/` as listas de boneco e de paletas | Pedido do dono. As listas precisam ser carregadas pelo navegador e validadas no servidor; duplicá-las deixaria divergir |
 | Commits sem linhas de coautoria | Regra do projeto |
 
 Demais regras de borda em `docs/REGRAS.md`.

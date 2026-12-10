@@ -12,5 +12,5 @@
     "lib": ["es2023", "dom"],
     "types": ["node"]
   },
-  "include": ["src", "test", "scripts"]
+  "include": ["backend"]
 }

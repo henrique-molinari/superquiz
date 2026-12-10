@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { contraste, coresDoTema, TEMA_PADRAO, TEMAS } from '../public/js/temas.js';
-import { desenharBoneco } from '../public/js/boneco.js';
+import { contraste, coresDoTema, TEMA_PADRAO, TEMAS } from '../../web/js/temas.js';
+import { desenharBoneco } from '../../web/js/boneco.js';
 import {
   CAMISAS, CHAPEUS, CORES, LUVAS, ROSTOS, sortearBoneco, validarBoneco,
-} from '../public/js/boneco-opcoes.js';
+} from '../../web/js/boneco-opcoes.js';
 
 test('toda paleta pastel é legível', () => {
   const ids = Object.keys(TEMAS).filter((id) => id !== TEMA_PADRAO);
@@ -47,7 +47,7 @@ test('configuração sorteada é sempre válida; configuração inválida cai no
 });
 
 test('o front não usa innerHTML nem recursos de outros domínios', () => {
-  const pasta = new URL('../public/', import.meta.url);
+  const pasta = new URL('../../web/', import.meta.url);
   for (const arquivo of readdirSync(pasta, { recursive: true }) as string[]) {
     if (!/\.(js|html|css)$/.test(arquivo)) continue;
     const texto = readFileSync(new URL(arquivo.replaceAll('\\', '/'), pasta), 'utf8');

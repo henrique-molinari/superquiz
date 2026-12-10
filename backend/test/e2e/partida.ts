@@ -11,8 +11,8 @@ import { planilhaDe } from '../apoio.ts';
 
 const jsQR = ((modulo as { default?: unknown }).default ?? modulo) as unknown as
   (dados: Uint8ClampedArray, largura: number, altura: number) => { data: string } | null;
-const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
-const CAPTURAS = fileURLToPath(new URL('../../docs/capturas/', import.meta.url));
+const RAIZ = fileURLToPath(new URL('../../../', import.meta.url));
+const CAPTURAS = fileURLToPath(new URL('../../../docs/capturas/', import.meta.url));
 const PORTA = Number(process.env.PORTA_E2E ?? 3217);
 const CERTAS = [0, 1, 2, 3, 1, 2, 0, 3];
 const LETRA = ['A', 'B', 'C', 'D'];
@@ -22,7 +22,7 @@ const passo = (texto: string) => console.log(`- ${texto}`);
 const captura = (page: Page, nome: string) => page.screenshot({ path: `${CAPTURAS}${nome}.png` });
 
 async function subir() {
-  const processo = spawn(process.execPath, ['src/main.ts'], {
+  const processo = spawn(process.execPath, ['backend/src/main.ts'], {
     cwd: RAIZ, env: { ...process.env, PORT: String(PORTA), PUBLIC_URL: '' },
   });
   await new Promise<void>((ok, falha) => {

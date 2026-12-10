@@ -21,7 +21,7 @@ function esperarErro(r: ResultadoPlanilha, linha: number, coluna: string, trecho
 
 for (const nome of ['modelo_perguntas.csv', 'modelo_perguntas.xlsx']) {
   test(`${nome} distribuído é válido, com 3 perguntas`, async () => {
-    const r = await lerPlanilha(readFileSync(new URL(`../public/modelos/${nome}`, import.meta.url)));
+    const r = await lerPlanilha(readFileSync(new URL(`../../web/modelos/${nome}`, import.meta.url)));
     assert.ok(r.ok, JSON.stringify(r));
     assert.equal(r.perguntas.length, 3);
     assert.equal(r.perguntas[0].certa, 'B');

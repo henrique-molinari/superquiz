@@ -19,8 +19,8 @@ const percentil = (valores: number[], p: number) =>
   [...valores].sort((a, b) => a - b)[Math.max(0, Math.ceil((p / 100) * valores.length) - 1)];
 
 async function subir() {
-  const processo = spawn(process.execPath, ['src/main.ts'], {
-    cwd: fileURLToPath(new URL('..', import.meta.url)),
+  const processo = spawn(process.execPath, ['backend/src/main.ts'], {
+    cwd: fileURLToPath(new URL('../..', import.meta.url)),
     env: { ...process.env, PORT: String(PORTA), FEEDBACK_MS: '1500', IMAGEM_MS: '3000' },
   });
   await new Promise<void>((ok, falha) => {
