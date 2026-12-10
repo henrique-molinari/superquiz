@@ -1,0 +1,13 @@
+﻿PERGUNTA;OPCAO;TEXTO;RESPOSTA
+Qual é a capital do Brasil?;A;Rio de Janeiro;ERRADA
+;B;Brasília;CERTA
+;C;São Paulo;ERRADA
+;D;Salvador;ERRADA
+Quanto é 7 x 8?;A;54;ERRADA
+;B;64;ERRADA
+;C;56;CERTA
+;D;48;ERRADA
+Qual destes é um planeta?;A;Marte;CERTA
+;B;Lua;ERRADA
+;C;Sol;ERRADA
+;D;Halley;ERRADA
