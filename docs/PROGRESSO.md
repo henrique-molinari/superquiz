@@ -75,6 +75,8 @@ As respostas são escalonadas (30 ms entre jogadores) para o ranking esperado se
 
 Demais regras de borda em `docs/REGRAS.md`.
 
+Senha do dono (`SENHA_DONO`), opcional na rede local e necessária na internet: verificada em `backend/test/senha.test.ts` e no navegador.
+
 ## PASSOS MANUAIS
 
 1. Liberar o Node no firewall do Windows (comando no README).
@@ -89,5 +91,6 @@ Demais regras de borda em `docs/REGRAS.md`.
 | macOS | `npm install && npm test && npm start` |
 | Safari (iOS e macOS) e Firefox | Jogar uma partida curta em cada um |
 | Acesso pela internet com `PUBLIC_URL` (hospedagem ou túnel, HTTPS/wss) | Publicar e jogar uma partida |
+| Publicação no Render (build, início, `RENDER_EXTERNAL_URL`, desempenho com 30) | Seguir o README e fazer um ensaio |
 | Legibilidade no projetor real, à distância | Abrir o telão no local; as capturas são de 1600x900 |
 | Partida longa (200 perguntas) e sessão de várias horas | A expiração de 4 h foi testada com relógio simulado |

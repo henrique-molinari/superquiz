@@ -52,8 +52,30 @@ Copie `.env.example` para `.env`. Todas as variáveis são opcionais.
 | `PUBLIC_URL` | IP da rede local | Endereço colocado no QR, por exemplo `https://quiz.exemplo.com` |
 | `FEEDBACK_MS` | 1500 | Tempo da tela de certa/errada |
 | `IMAGEM_MS` | 3000 | Tempo de cada imagem |
+| `SENHA_DONO` | vazio | Senha para criar sessões; defina sempre que publicar na internet |
 
-Para jogar pela internet, publique o servidor (hospedagem ou túnel com suporte a WebSocket) e defina `PUBLIC_URL`. Esse modo não foi testado, e quem tiver o endereço consegue criar sessões.
+## Publicar no Render (plano gratuito)
+
+Esse modo ainda não foi testado no Render. Faça um ensaio antes do evento.
+
+1. Envie o projeto para um repositório **privado** no GitHub.
+2. Em [render.com](https://render.com), entre com a conta do GitHub e escolha **New > Web Service**.
+3. Selecione o repositório e preencha:
+
+   | Campo | Valor |
+   |---|---|
+   | Language | Node |
+   | Region | Virginia (não há região na América do Sul) |
+   | Build Command | `npm ci --omit=dev` |
+   | Start Command | `npm start` |
+   | Plano | **Free** |
+
+4. Em **Environment Variables**, crie `SENHA_DONO` com uma senha sua. Porta, endereço do QR e versão do Node já são resolvidos sozinhos.
+5. Clique em **Deploy web service**. Quando terminar, abra `https://NOME-DO-SERVICO.onrender.com/host`.
+
+Não cadastre cartão: sem forma de pagamento, o Render suspende o serviço ao passar dos limites em vez de cobrar.
+
+No dia do evento: abra o `/host` alguns minutos antes (o serviço dorme após 15 minutos sem uso) e não publique nada novo durante o jogo, porque reiniciar apaga a partida. Tenha o notebook na rede local como plano B.
 
 ## Formato da planilha
 
@@ -85,7 +107,7 @@ PNG, JPG, WEBP ou GIF, até 3 MB cada, no máximo 30. O nome começando com núm
 ## Limitações
 
 - Tudo fica em memória: **reiniciar o servidor apaga as sessões e a partida em andamento**. Sessão parada por 4 horas é apagada.
-- Não há senha para criar sessões: qualquer pessoa na rede que abra `/host` cria a sua (no máximo 50). Os comandos de cada sessão exigem o segredo guardado no navegador de quem a criou.
+- Sem `SENHA_DONO`, qualquer pessoa que abra `/host` cria a sua sessão (no máximo 50). Com a senha, há limite de 10 erros por minuto, somados entre todos. Os comandos de cada sessão exigem o segredo guardado no navegador de quem a criou.
 - A sessão do dono fica no navegador: limpar os dados do site faz perder o controle da partida.
 - O nome e o boneco só mudam antes do início.
 
