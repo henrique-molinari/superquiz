@@ -22,7 +22,7 @@ export function gerarCsv(linhas: string[][], separador = ';'): Buffer {
   const campo = (v: string) =>
     v.includes(separador) || /["\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
   const texto = linhas.map((l) => l.map(campo).join(separador)).join('\r\n') + '\r\n';
-  return Buffer.from('﻿' + texto, 'utf8');
+  return Buffer.from(String.fromCharCode(0xfeff) + texto, 'utf8');
 }
 
 const escaparXml = (v: string) =>
