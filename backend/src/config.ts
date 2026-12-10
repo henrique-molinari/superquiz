@@ -6,6 +6,8 @@ export interface Config {
   porta: number;
   host: string;
   publicUrl: string | null;
+  /** Quando definida, é exigida para criar sessões. */
+  senhaDono: string | null;
   feedbackMs: number;
   imagemMs: number;
 }
@@ -36,7 +38,8 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     porta: numero(env.PORT, 3000),
     host: env.HOST || '0.0.0.0',
-    publicUrl: env.PUBLIC_URL?.trim().replace(/\/+$/, '') || null,
+    publicUrl: (env.PUBLIC_URL || env.RENDER_EXTERNAL_URL)?.trim().replace(/\/+$/, '') || null,
+    senhaDono: env.SENHA_DONO?.trim() || null,
     feedbackMs: numero(env.FEEDBACK_MS, 1500),
     imagemMs: numero(env.IMAGEM_MS, 3000),
   };

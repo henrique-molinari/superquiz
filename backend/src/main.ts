@@ -23,6 +23,9 @@ const publica = urlPublica(config, config.porta);
 console.log('superQuis no ar.');
 console.log(`  Telão (neste computador): http://localhost:${config.porta}/host`);
 console.log(`  Endereço para os celulares (QR): ${publica}`);
+if (process.env.RENDER && !config.senhaDono) {
+  console.warn('Atenção: defina SENHA_DONO; sem ela, qualquer pessoa com o endereço cria sessões.');
+}
 if (!config.publicUrl && publica.includes('localhost')) {
   console.log('  Atenção: nenhuma rede local encontrada. Conecte-se ao Wi-Fi ou defina PUBLIC_URL.');
 }

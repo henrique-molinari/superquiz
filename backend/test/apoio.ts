@@ -9,7 +9,7 @@ import { gerarCsv } from '../src/modelos.ts';
 export type Mensagem = Record<string, any>;
 
 export const CONFIG_TESTE: Config = {
-  porta: 0, host: '127.0.0.1', publicUrl: null, feedbackMs: 40, imagemMs: 3000,
+  porta: 0, host: '127.0.0.1', publicUrl: null, senhaDono: null, feedbackMs: 40, imagemMs: 3000,
 };
 
 export async function subirServidor(config: Partial<Config> = {}) {

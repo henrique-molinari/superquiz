@@ -1,5 +1,6 @@
 // HTTP (telas, arquivos, upload e QR) e WebSocket.
 
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
 import fastifyStatic from '@fastify/static';
@@ -17,6 +18,8 @@ export const LIMITE_MENSAGEM = 4 * 1024;
 const MAX_SESSOES = 50;
 const MAX_BYTES_IMAGENS = 300 * 1024 * 1024;
 const MAX_SOCKETS = 600;
+const MAX_SENHAS_ERRADAS = 10;
+const JANELA_SENHAS_MS = 60_000;
 const TAXA = { rajada: 30, porSegundo: 15, descartesAteFechar: 100 };
 
 const CSP = [
@@ -70,7 +73,26 @@ export async function criarApp({ config, relogio, intervaloLimpezaMs = 60_000 }:
     return sessao;
   };
 
-  app.post('/api/sessoes', (_req, reply) => {
+  const resumir = (texto: string) => createHash('sha256').update(texto).digest();
+  let erradas = 0;
+  let inicioJanela = 0;
+
+  app.post('/api/sessoes', (req, reply) => {
+    if (config.senhaDono) {
+      const senha = (req.body as { senha?: unknown } | undefined)?.senha;
+      if (typeof senha !== 'string' || !senha) return reply.code(401).send({ erro: 'Digite a senha do dono.' });
+      if (Date.now() - inicioJanela >= JANELA_SENHAS_MS) {
+        inicioJanela = Date.now();
+        erradas = 0;
+      }
+      if (erradas >= MAX_SENHAS_ERRADAS) {
+        return reply.code(429).send({ erro: 'Muitas tentativas. Espere um minuto.' });
+      }
+      if (!timingSafeEqual(resumir(senha.trim()), resumir(config.senhaDono))) {
+        erradas++;
+        return reply.code(401).send({ erro: 'Senha incorreta.' });
+      }
+    }
     if (sessoes.size >= MAX_SESSOES) return reply.code(503).send({ erro: 'Há sessões demais abertas.' });
     let codigo = gerarCodigo();
     while (sessoes.has(codigo)) codigo = gerarCodigo();

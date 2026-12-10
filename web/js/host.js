@@ -24,26 +24,35 @@ function lerSessao() {
   }
 }
 
-function telaInicial(mensagem = '') {
+function telaInicial(mensagem = '', pedirSenha = false) {
   conexao?.encerrar();
   conexao = null;
   sala = null;
   telaAtual = '';
   faixa.hidden = true;
   aplicarTema(TEMA_PADRAO);
-  const criar = h('button', { class: 'botao grande', id: 'criar', onclick: criarSessao }, 'Criar sessão');
+  const criar = h('button', { class: 'botao grande', id: 'criar', onclick: () => criarSessao(senha?.value) }, 'Criar sessão');
+  // O campo só aparece quando o servidor pede senha.
+  const senha = pedirSenha && h('input', {
+    type: 'password', id: 'senha', class: 'senha', placeholder: 'Senha do dono', 'aria-label': 'Senha do dono',
+    autocomplete: 'current-password', onkeydown: (e) => { if (e.key === 'Enter') criarSessao(senha.value); },
+  });
   app.replaceChildren(h('section', { class: 'cartao inicio' },
     h('h1', { class: 'logo' }, 'superQuis'),
     h('p', {}, 'Abra esta tela no computador ligado ao telão.'),
     mensagem && h('p', { class: 'alerta' }, mensagem),
+    senha,
     criar));
+  if (senha) senha.focus();
 }
 
-async function criarSessao() {
+async function criarSessao(senha) {
   try {
-    const r = await fetch('/api/sessoes', { method: 'POST' });
+    const r = await fetch('/api/sessoes', senha
+      ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ senha }) }
+      : { method: 'POST' });
     const corpo = await r.json();
-    if (!r.ok) return telaInicial(corpo.erro);
+    if (!r.ok) return telaInicial(corpo.erro, r.status === 401 || r.status === 429);
     sessao = corpo;
     localStorage.setItem(CHAVE, JSON.stringify(sessao));
     retorno = { erros: null, mensagem: '' };
