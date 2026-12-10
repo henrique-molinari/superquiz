@@ -1,0 +1,34 @@
+{
+  "name": "superquis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quiz multijogador em tempo real, com telão e celulares",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node test/e2e/partida.ts",
+    "carga": "node scripts/carga.ts",
+    "modelos": "node scripts/gerar-modelos.ts"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8",
+    "fflate": "^0.8.4",
+    "qrcode-generator": "^2.0.4",
+    "read-excel-file": "^9.3.25",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/ws": "^8.18.2",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}
