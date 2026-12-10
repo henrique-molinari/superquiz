@@ -101,6 +101,8 @@ try {
   await telao.click('#abrir-lobby');
   await telao.locator('#qr').waitFor();
 
+  await telao.click('[data-tema="menta"]');
+  await telao.locator('[data-tema="menta"][aria-pressed="true"]').waitFor();
   const endereco = await lerQr(telao);
   assert.equal(endereco, await textoDe(telao, '#url'));
   assert.doesNotMatch(endereco, /localhost|127\.0\.0\.1/);

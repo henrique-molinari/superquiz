@@ -28,7 +28,7 @@ Para retomar: todas as fases estão concluídas; restam os passos manuais e o qu
 | P11 reconexão | OK | testes de servidor e partida no navegador |
 | P12 segurança | OK | bloco "segurança" dos testes; `npm audit` sem achados |
 | P13 carga | OK em loopback; Wi-Fi não verificado | `npm run carga` (números abaixo) |
-| P14 ponta a ponta e documentação | OK | `npm run test:e2e`, `npm test` (58 testes) |
+| P14 ponta a ponta e documentação | OK | `npm run test:e2e`, `npm test` (60 testes) |
 
 ## AMBIENTE
 
@@ -69,6 +69,7 @@ As respostas são escalonadas (30 ms entre jogadores) para o ranking esperado se
 | Botão "Usar flecha" pausa o avanço; durante a pergunta, agenda para depois dela | A tela de certa/errada dura 1,5 s, pouco para mirar |
 | Sem escolha de poder após a última pergunta; quem termina perde a flecha | Não há "entre perguntas" depois da última |
 | Sem sons, sem animação de pódio e sem Dockerfile | Ordem de corte do orçamento |
+| Paleta por sessão, escolhida pelo dono: 18 pastéis mais o visual original; guardada no servidor e travada ao iniciar | Pedido posterior ao prompt 1. Lista fixa permite testar o contraste de todas |
 | Commits sem linhas de coautoria | Regra do projeto |
 
 Demais regras de borda em `docs/REGRAS.md`.

@@ -383,6 +383,26 @@ describe('fim de jogo, reconexão e painel', () => {
   });
 });
 
+describe('paleta da sala', () => {
+  test('o dono escolhe, os celulares recebem e jogador não altera', async () => {
+    const { sessao, dono } = await abrirPartida(base(), [0]);
+    const a = await entrar(base(), sessao.codigo, 'Ana');
+    assert.equal(a.ultima('tela')!.tema, 'noite');
+    dono.enviar({ t: 'tema', tema: 'menta' });
+    assert.equal((await a.esperar((m) => m.t === 'tema')).tema, 'menta');
+    assert.equal((await dono.esperar((m) => m.t === 'sala' && m.tema === 'menta')).tema, 'menta');
+    dono.enviar({ t: 'tema', tema: '__proto__' });
+    a.enviar({ t: 'tema', tema: 'rosa' });
+    const b = await entrar(base(), sessao.codigo, 'Bia');
+    assert.equal(b.ultima('tela')!.tema, 'menta');
+    dono.enviar({ t: 'iniciar' });
+    await a.tela('pergunta');
+    dono.enviar({ t: 'tema', tema: 'rosa' });
+    await esperar(80);
+    assert.equal(servidor.sessoes.get(sessao.codigo)!.tema, 'menta');
+  });
+});
+
 describe('imagens', () => {
   test('posição por prefixo ou distribuída por igual', () => {
     const p = (...v: (number | null)[]) => v.map((prefixo) => ({ prefixo }));

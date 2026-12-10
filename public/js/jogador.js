@@ -1,5 +1,6 @@
 // Tela do jogador (celular). O servidor decide a tela; aqui só se desenha.
 
+import { aplicarTema } from './temas.js';
 import { h, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
 import { CORES, CHAPEUS, LUVAS, ROSTOS, CAMISAS, sortearBoneco } from './boneco-opcoes.js';
 
@@ -288,7 +289,11 @@ function receber(m) {
       try { localStorage.setItem(CHAVE, m.token); } catch { /* navegação privada */ }
       break;
     case 'tela':
+      aplicarTema(m.tema);
       desenharTela(m);
+      break;
+    case 'tema':
+      aplicarTema(m.tema);
       break;
     case 'eu':
       eu = m.eu;

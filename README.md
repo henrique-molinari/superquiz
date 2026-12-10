@@ -25,7 +25,7 @@ O terminal mostra dois endereços:
 
 1. Abra `http://localhost:3000/host` e clique em **Criar sessão**.
 2. Baixe o modelo (`.xlsx` ou `.csv`), escreva as perguntas e envie o arquivo. Se houver erro, a tela lista linha e coluna e nada é importado.
-3. Se quiser, envie imagens para os intervalos.
+3. Se quiser, envie imagens para os intervalos e escolha a cor da sala: o visual original ou uma paleta pastel (rosa, vermelho, laranja, amarelo, verde, azul, roxo e outras). A cor vale para o telão e os celulares e pode ser trocada até o jogo começar.
 4. Clique em **Abrir lobby**. Os jogadores apontam a câmera para o QR, montam o boneco, escrevem o nome e tocam em **Pronto**.
 5. Clique em **Iniciar**. Depois disso ninguém novo entra; quem cair pode voltar.
 6. O jogo termina quando todos terminarem. Se alguém tiver desistido, clique duas vezes em **Encerrar jogo**.

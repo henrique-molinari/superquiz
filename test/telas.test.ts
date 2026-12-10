@@ -1,10 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { contraste, coresDoTema, TEMA_PADRAO, TEMAS } from '../public/js/temas.js';
 import { desenharBoneco } from '../public/js/boneco.js';
 import {
   CAMISAS, CHAPEUS, CORES, LUVAS, ROSTOS, sortearBoneco, validarBoneco,
 } from '../public/js/boneco-opcoes.js';
+
+test('toda paleta pastel é legível', () => {
+  const ids = Object.keys(TEMAS).filter((id) => id !== TEMA_PADRAO);
+  assert.ok(ids.length >= 16);
+  assert.equal(coresDoTema(TEMA_PADRAO), null);
+  for (const id of ids) {
+    const c = coresDoTema(id)!;
+    for (const fundo of [c['--fundo'], c['--fundo2']]) {
+      assert.ok(contraste(c['--sobre-fundo'], fundo) >= 7, `${id}: texto sobre o fundo`);
+      assert.ok(contraste(c['--realce'], fundo) >= 4.5, `${id}: pontos no pódio`);
+    }
+    assert.ok(contraste('#ffffff', c['--acento']) >= 4.5, `${id}: texto do botão`);
+  }
+});
 
 test('personalização atende aos mínimos', () => {
   assert.equal(CORES.length, 12);

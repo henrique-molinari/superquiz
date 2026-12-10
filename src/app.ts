@@ -240,6 +240,7 @@ export async function criarApp({ config, relogio, intervaloLimpezaMs = 60_000 }:
       if (!jogador) {
         if (m.t === 'abrirLobby') sessao.abrirLobby();
         else if (m.t === 'iniciar') sessao.iniciar();
+        else if (m.t === 'tema') sessao.mudarTema(m.tema);
         else if (m.t === 'encerrar') sessao.encerrar();
         else if (m.t === 'atualizar') sessao.conectarDono(conexao);
         return;

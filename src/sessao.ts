@@ -1,6 +1,7 @@
 // Estado de uma sessão e o fluxo do jogo. Toda decisão é tomada aqui, no servidor.
 
 import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { TEMA_PADRAO, temaValido } from '../public/js/temas.js';
 import { sortearBoneco, validarBoneco, type Boneco } from '../public/js/boneco-opcoes.js';
 import {
   escolherPoder, motivoAlvoInvalido, novoCompetidor, ranking, registrarResposta, terminou, usarFlecha,
@@ -79,6 +80,7 @@ export class Sessao {
   readonly codigo: string;
   readonly segredo = randomBytes(24).toString('base64url');
   fase: FaseSessao = 'preparo';
+  tema = TEMA_PADRAO;
   perguntas: Pergunta[] = [];
   imagens: Imagem[] = [];
   ultimaAtividade: number;
@@ -142,6 +144,14 @@ export class Sessao {
 
   desconectarDono(conexao: Conexao): void {
     this.donos.delete(conexao);
+  }
+
+  /** A paleta vale para o telão e os celulares; só muda antes de o jogo começar. */
+  mudarTema(tema: unknown): void {
+    if ((this.fase !== 'preparo' && this.fase !== 'lobby') || !temaValido(tema)) return;
+    this.tema = tema;
+    for (const j of this.jogadores.values()) j.conexao?.enviar({ t: 'tema', tema });
+    this.atualizarDono(true);
   }
 
   abrirLobby(): boolean {
@@ -444,7 +454,7 @@ export class Sessao {
     const conexao = j.conexao;
     if (!conexao) return;
     const enviar = (tela: string, extra: object = {}) =>
-      conexao.enviar({ t: 'tela', tela, eu: this.eu(j), ...extra });
+      conexao.enviar({ t: 'tela', tela, tema: this.tema, eu: this.eu(j), ...extra });
     const total = this.perguntas.length;
     // A resposta correta só entra na visão de feedback, depois de respondida.
     const publica = (indice: number) => {
@@ -494,6 +504,7 @@ export class Sessao {
     return {
       t: 'sala',
       fase: this.fase,
+      tema: this.tema,
       codigo: this.codigo,
       url: this.url,
       resumo: this.resumo(),

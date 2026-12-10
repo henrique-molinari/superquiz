@@ -1,5 +1,6 @@
 // Tela do dono e telão.
 
+import { TEMAS, TEMA_PADRAO, aplicarTema, coresDoTema } from './temas.js';
 import { h, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
 
 const CHAVE = 'superquis:host';
@@ -29,6 +30,7 @@ function telaInicial(mensagem = '') {
   sala = null;
   telaAtual = '';
   faixa.hidden = true;
+  aplicarTema(TEMA_PADRAO);
   const criar = h('button', { class: 'botao grande', id: 'criar', onclick: criarSessao }, 'Criar sessão');
   app.replaceChildren(h('section', { class: 'cartao inicio' },
     h('h1', { class: 'logo' }, 'superQuis'),
@@ -77,6 +79,27 @@ function desenhar() {
     vista = { preparo: telaPreparo, lobby: telaLobby, jogando: telaJogo, fim: telaFim }[fase]();
   }
   vista();
+  aplicarTema(sala.tema);
+}
+
+/** Botões de paleta; a escolha vai para o servidor, que repassa aos celulares. */
+function seletorDeTema() {
+  const botoes = Object.entries(TEMAS).map(([id, [nome]]) => {
+    const botao = h('button', {
+      type: 'button', class: 'tema', 'data-tema': id, title: nome, 'aria-label': `Paleta ${nome}`,
+      onclick: () => conexao.enviar({ t: 'tema', tema: id }),
+    });
+    botao.style.background = coresDoTema(id)?.['--fundo'] ?? '#2b2f6b';
+    return botao;
+  });
+  const nome = h('span', { class: 'tema-nome' });
+  return {
+    no: h('div', { class: 'temas' }, botoes, nome),
+    atualizar() {
+      for (const b of botoes) b.setAttribute('aria-pressed', String(b.dataset.tema === sala.tema));
+      nome.textContent = TEMAS[sala.tema][0];
+    },
+  };
 }
 
 // ---------- preparo ----------
@@ -117,6 +140,7 @@ function telaPreparo() {
     type: 'file', id: 'imagens', accept: '.png,.jpg,.jpeg,.webp,.gif', multiple: true,
     onchange: () => enviarArquivos('imagens', imagens),
   });
+  const temas = seletorDeTema();
   app.replaceChildren(h('section', { class: 'cartao preparo' },
     h('h1', { class: 'logo' }, 'superQuis'),
     h('h2', {}, '1. Baixe o modelo'),
@@ -128,9 +152,12 @@ function telaPreparo() {
     h('h2', {}, '3. Imagens (opcional)'),
     h('label', { class: 'campo' },
       'Até 30 imagens de 3 MB (png, jpg, webp, gif). "03-nome.png" aparece depois da pergunta 3.', imagens),
+    h('h2', {}, '4. Cores da sala'),
+    temas.no,
     resumo, mensagem, erros, abrir));
 
   return () => {
+    temas.atualizar();
     const { perguntas, imagens: total } = sala.resumo;
     resumo.textContent = perguntas ? `${perguntas} perguntas, ${total} imagens.` : `Nenhuma pergunta carregada. ${total} imagens.`;
     mensagem.textContent = retorno.mensagem;
@@ -174,6 +201,7 @@ function telaLobby() {
   const contagem = h('h2', { id: 'contagem' });
   const iniciar = h('button', { class: 'botao grande', id: 'iniciar', onclick: () => conexao.enviar({ t: 'iniciar' }) },
     'Iniciar');
+  const temas = seletorDeTema();
   app.replaceChildren(h('div', { class: 'lobby' },
     h('aside', { class: 'cartao convite' },
       h('h1', { class: 'logo' }, 'superQuis'),
@@ -181,7 +209,8 @@ function telaLobby() {
       h('img', { class: 'qr', id: 'qr', src: `/qr/${sala.codigo}`, alt: 'QR code para entrar' }),
       h('p', { class: 'codigo', id: 'codigo' }, sala.codigo),
       h('p', { class: 'url', id: 'url' }, sala.url),
-      iniciar),
+      iniciar,
+      temas.no),
     h('section', { class: 'plateia' }, contagem, grade)));
 
   const atualizar = lista(grade,
@@ -194,6 +223,7 @@ function telaLobby() {
     });
 
   return () => {
+    temas.atualizar();
     atualizar(sala.jogadores);
     const prontos = sala.jogadores.filter((j) => j.pronto).length;
     contagem.textContent = sala.jogadores.length
