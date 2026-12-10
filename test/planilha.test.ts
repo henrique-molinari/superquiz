@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { lerPlanilha, type ResultadoPlanilha } from '../src/planilha.ts';
 import { gerarCsv, gerarXlsx, LINHAS_EXEMPLO } from '../src/modelos.ts';
+import { lerPlanilhaIsolada } from '../src/planilha-isolada.ts';
+import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 
 const CABECALHO = ['PERGUNTA', 'OPCAO', 'TEXTO', 'RESPOSTA'];
 const bloco = (texto = 'Pergunta?', certas = [1], opcoes = 4): string[][] =>
@@ -122,4 +124,26 @@ test('letras repetidas ou inválidas', async () => {
   esperarErro(r, 3, 'OPCAO', /repetida/);
   esperarErro(r, 4, 'OPCAO', /A, B, C ou D/);
   assert.equal(LINHAS_EXEMPLO.length, 13);
+});
+
+test('leitura isolada devolve o mesmo resultado', async () => {
+  const dados = gerarXlsx(LINHAS_EXEMPLO);
+  assert.deepEqual(await lerPlanilhaIsolada(dados), await lerPlanilha(dados));
+});
+
+test('planilha que estouraria a memória é recusada sem derrubar o processo', async () => {
+  const partes = unzipSync(gerarXlsx([CABECALHO]));
+  const folha = 'xl/worksheets/sheet1.xml';
+  partes[folha] = strToU8(strFromU8(partes[folha]).replace('</sheetData>',
+    '<row r="1048576"><c r="XFD1048576" t="inlineStr"><is><t>x</t></is></c></row></sheetData>'));
+  const dados = Buffer.from(zipSync(partes));
+  assert.ok(dados.length < 4000);
+  esperarErro(await lerPlanilhaIsolada(dados), 0, '', /grande ou complexa/);
+});
+
+test('CSV com milhares de aspas não trava o leitor', async () => {
+  const inicio = performance.now();
+  const cabecalho = CABECALHO.join(';') + String.fromCharCode(10);
+  await lerPlanilha(Buffer.from(cabecalho + 'a' + '"'.repeat(1024 * 1000)));
+  assert.ok(performance.now() - inicio < 2000);
 });

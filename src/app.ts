@@ -6,7 +6,7 @@ import fastifyStatic from '@fastify/static';
 import multipart, { type MultipartFile } from '@fastify/multipart';
 import qrcode from 'qrcode-generator';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { lerPlanilha } from './planilha.ts';
+import { lerPlanilhaIsolada } from './planilha-isolada.ts';
 import { criarImagem, LIMITE_IMAGENS, type Imagem } from './imagens.ts';
 import { gerarCodigo, Sessao, type Conexao, type Jogador, type Relogio } from './sessao.ts';
 import { urlPublica, type Config } from './config.ts';
@@ -104,7 +104,7 @@ export async function criarApp({ config, relogio, intervaloLimpezaMs = 60_000 }:
     } catch (erro) {
       return tratarUpload(erro, reply, '1 MB');
     }
-    const resultado = await lerPlanilha(dados);
+    const resultado = await lerPlanilhaIsolada(dados);
     // Planilha com erro não importa nada.
     sessao.perguntas = resultado.ok ? resultado.perguntas : [];
     if (!resultado.ok) return reply.code(422).send({ erros: resultado.erros, resumo: sessao.resumo() });

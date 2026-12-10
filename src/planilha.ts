@@ -96,26 +96,33 @@ export function lerCsv(texto: string): string[][] {
   let linha: string[] = [];
   let campo = '';
   let entreAspas = false;
+  // Só há espaços no campo até aqui? (testar a string a cada aspas seria quadrático)
+  let campoVazio = true;
+  const fecharCampo = () => {
+    linha.push(campo);
+    campo = '';
+    campoVazio = true;
+  };
   for (let i = 0; i < texto.length; i++) {
     const c = texto[i];
     if (entreAspas) {
       if (c !== '"') campo += c;
       else if (texto[i + 1] === '"') { campo += '"'; i++; }
       else entreAspas = false;
-    } else if (c === '"' && campo.trim() === '') {
+    } else if (c === '"' && campoVazio) {
       campo = '';
+      campoVazio = false;
       entreAspas = true;
     } else if (c === separador) {
-      linha.push(campo);
-      campo = '';
+      fecharCampo();
     } else if (c === '\n' || c === '\r') {
       if (c === '\r' && texto[i + 1] === '\n') i++;
-      linha.push(campo);
+      fecharCampo();
       linhas.push(linha);
       linha = [];
-      campo = '';
     } else {
       campo += c;
+      if (c !== ' ' && c !== '\t') campoVazio = false;
     }
   }
   if (campo !== '' || linha.length > 0) {
