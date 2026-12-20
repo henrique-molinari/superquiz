@@ -3,7 +3,7 @@
 import { TEMAS, TEMA_PADRAO, aplicarTema, coresDoTema } from './temas.js';
 import { h, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
 
-const CHAVE = 'superquis:host';
+const CHAVE = 'superquiz:host';
 const app = document.getElementById('app');
 const faixa = document.getElementById('conexao');
 
@@ -37,12 +37,19 @@ function telaInicial(mensagem = '', pedirSenha = false) {
     type: 'password', id: 'senha', class: 'senha', placeholder: 'Senha do dono', 'aria-label': 'Senha do dono',
     autocomplete: 'current-password', onkeydown: (e) => { if (e.key === 'Enter') criarSessao(senha.value); },
   });
+  const passo = (n, titulo, texto) => h('li', {},
+    h('span', { class: 'passo-n' }, n), h('div', {}, h('strong', {}, titulo), h('span', {}, texto)));
   app.replaceChildren(h('section', { class: 'cartao inicio' },
-    h('h1', { class: 'logo' }, 'superQuis'),
-    h('p', {}, 'Abra esta tela no computador ligado ao telão.'),
+    h('h1', { class: 'logo' }, 'SuperQuiz'),
+    h('p', { class: 'lema' }, 'Quiz ao vivo: o telão mostra o ranking e cada jogador responde pelo celular.'),
+    h('ol', { class: 'passos' },
+      passo('1', 'Monte a sala', 'Envie sua planilha de perguntas.'),
+      passo('2', 'Chame a turma', 'Todos entram lendo o QR code, até 30 jogadores.'),
+      passo('3', 'Jogue', 'Acertou? 100 pontos. Três seguidos dão um poder.')),
     mensagem && h('p', { class: 'alerta' }, mensagem),
     senha,
-    criar));
+    criar,
+    h('p', { class: 'dica' }, 'Abra esta tela no computador ligado ao telão.')));
   if (senha) senha.focus();
 }
 
@@ -150,20 +157,25 @@ function telaPreparo() {
     onchange: () => enviarArquivos('imagens', imagens),
   });
   const temas = seletorDeTema();
+  const etapa = (n, titulo, ...corpo) => h('section', { class: 'etapa' },
+    h('span', { class: 'passo-n' }, n), h('div', { class: 'etapa-corpo' }, h('h2', {}, titulo), ...corpo));
+  const zona = (entrada, titulo, dica) => h('label', { class: 'zona' },
+    entrada, h('strong', {}, titulo), h('span', {}, dica));
   app.replaceChildren(h('section', { class: 'cartao preparo' },
-    h('h1', { class: 'logo' }, 'superQuis'),
-    h('h2', {}, '1. Baixe o modelo'),
-    h('p', {},
-      h('a', { class: 'botao secundario', href: '/modelos/modelo_perguntas.xlsx', download: true }, 'Modelo .xlsx'), ' ',
-      h('a', { class: 'botao secundario', href: '/modelos/modelo_perguntas.csv', download: true }, 'Modelo .csv')),
-    h('h2', {}, '2. Envie as perguntas'),
-    h('label', { class: 'campo' }, 'Planilha (.xlsx ou .csv, até 1 MB)', planilha),
-    h('h2', {}, '3. Imagens (opcional)'),
-    h('label', { class: 'campo' },
-      'Até 30 imagens de 3 MB (png, jpg, webp, gif). "03-nome.png" aparece depois da pergunta 3.', imagens),
-    h('h2', {}, '4. Cores da sala'),
-    temas.no,
-    resumo, mensagem, erros, abrir));
+    h('h1', { class: 'logo' }, 'SuperQuiz'),
+    h('p', { class: 'lema' }, 'Prepare a sala em poucos passos.'),
+    etapa('1', 'Baixe o modelo',
+      h('p', { class: 'dica' }, 'Preencha com suas perguntas e respostas.'),
+      h('div', { class: 'linha-botoes' },
+        h('a', { class: 'botao secundario', href: '/modelos/modelo_perguntas.xlsx', download: true }, 'Modelo .xlsx'),
+        h('a', { class: 'botao secundario', href: '/modelos/modelo_perguntas.csv', download: true }, 'Modelo .csv'))),
+    etapa('2', 'Envie as perguntas',
+      zona(planilha, 'Escolher planilha', '.xlsx ou .csv, até 1 MB'),
+      resumo, mensagem, erros),
+    etapa('3', 'Imagens (opcional)',
+      zona(imagens, 'Escolher imagens', 'Até 30 de 3 MB. "03-nome.png" aparece depois da pergunta 3.')),
+    etapa('4', 'Cores da sala', temas.no),
+    abrir));
 
   return () => {
     temas.atualizar();
@@ -213,7 +225,7 @@ function telaLobby() {
   const temas = seletorDeTema();
   app.replaceChildren(h('div', { class: 'lobby' },
     h('aside', { class: 'cartao convite' },
-      h('h1', { class: 'logo' }, 'superQuis'),
+      h('h1', { class: 'logo' }, 'SuperQuiz'),
       h('p', {}, 'Aponte a câmera do celular'),
       h('img', { class: 'qr', id: 'qr', src: `/qr/${sala.codigo}`, alt: 'QR code para entrar' }),
       h('p', { class: 'codigo', id: 'codigo' }, sala.codigo),
@@ -266,7 +278,7 @@ function telaJogo() {
     },
   }, 'Encerrar jogo');
   app.replaceChildren(h('div', { class: 'jogo' },
-    h('header', {}, h('h1', { class: 'logo' }, 'superQuis'), situacao, encerrar),
+    h('header', {}, h('h1', { class: 'logo' }, 'SuperQuiz'), situacao, encerrar),
     placar,
     h('aside', { class: 'cartao' }, h('h2', {}, 'Acontecendo agora'), feed)));
 
