@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/logo.svg" alt="Logo do SuperQuiz" width="120" height="120">
+<img src="docs/design/logo-superquiz.png" alt="Logo do SuperQuiz" width="320">
 
-# SuperQuiz
+<img src="docs/design/nome-superquiz.png" alt="SuperQuiz" width="460">
 
 **Quiz multijogador em tempo real para telão e celular.**
 
-<a href="https://superquiz.guaxim.com/host"><img src="https://img.shields.io/badge/%E2%96%B6%20Acessar%20o%20projeto-superquiz.guaxim.com-2c64b6?style=for-the-badge" alt="Acessar o projeto hospedado"></a>
+<a href="https://superquiz.guaxim.com/host"><img src="https://img.shields.io/badge/%E2%96%B6%20Acessar%20o%20projeto%20hospedado-superquiz.guaxim.com-0a8bff?style=for-the-badge" alt="Acessar o projeto hospedado"></a>
 
 ![Node.js](https://img.shields.io/badge/Node.js-22.18%2B-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
