@@ -1,0 +1,23 @@
+Copyright (c) 2026 Henrique Molinari. Todos os direitos reservados.
+
+SuperQuiz é obra de autoria e propriedade exclusiva de Henrique Molinari
+("Autor"). O código-fonte, o design, as regras do jogo, a identidade visual
+e a documentação deste projeto são protegidos por direitos autorais.
+
+Nenhuma licença, expressa ou implícita, é concedida sobre esta obra.
+Sem autorização prévia e por escrito do Autor, é PROIBIDO:
+
+  1. copiar, reproduzir ou recriar o projeto, no todo ou em parte;
+  2. modificar o projeto ou criar obras derivadas ou que o imitem;
+  3. distribuir, sublicenciar, hospedar, publicar ou disponibilizar o projeto
+     a terceiros, gratuitamente ou não;
+  4. usar o projeto, seu nome ou sua identidade visual para fins comerciais.
+
+O acesso ao repositório ou à versão hospedada não transfere ao usuário
+nenhum desses direitos.
+
+O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS DE
+QUALQUER TIPO. O AUTOR NÃO RESPONDE POR DANOS DECORRENTES DO SEU USO.
+
+As dependências de terceiros seguem suas próprias licenças, listadas em
+docs/LICENCAS_TERCEIROS.md.
