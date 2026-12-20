@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="fundo" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#2b2f6b"/><stop offset="1" stop-color="#171a3a"/></radialGradient>
+    <radialGradient id="moldura" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#9ec5fe"/><stop offset="1" stop-color="#2c64b6"/></radialGradient>
+    <linearGradient id="tela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5f2"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#e9edf7"/></linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#fundo)"/>
+  <g transform="translate(100 100) scale(1.08) translate(-100 -124.5)">
+    <path d="M30 62 H170 Q185 62 184 77 L178 172 Q177 187 162 187 H38 Q23 187 22 172 L16 77 Q15 62 30 62 Z" fill="url(#moldura)" stroke="#2c64b6" stroke-width="3"/>
+    <path d="M37 74 H163 Q172 74 171 83 L167 156 Q166 165 157 165 H43 Q34 165 33 156 L29 83 Q28 74 37 74 Z" fill="url(#tela)" stroke="#2c64b6" stroke-width="2.5"/>
+    <rect x="60" y="95" width="28" height="24" rx="3" fill="#1c2340"/><rect x="112" y="95" width="28" height="24" rx="3" fill="#1c2340"/>
+    <rect x="68" y="101" width="12" height="12" fill="#35e0e8"/><rect x="120" y="101" width="12" height="12" fill="#35e0e8"/>
+    <rect x="68" y="134" width="64" height="18" rx="3" fill="#1c2340"/>
+    <rect x="78" y="137" width="8" height="12" fill="#35e0e8"/><rect x="90" y="137" width="8" height="12" fill="#35e0e8"/><rect x="102" y="137" width="8" height="12" fill="#35e0e8"/><rect x="114" y="137" width="8" height="12" fill="#35e0e8"/>
+  </g>
+</svg>
