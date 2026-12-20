@@ -1,23 +1,24 @@
-Copyright (c) 2026 Henrique Molinari. Todos os direitos reservados.
+Copyright (c) 2026 Guaxim. Todos os direitos reservados.
 
-SuperQuiz é obra de autoria e propriedade exclusiva de Henrique Molinari
-("Autor"). O código-fonte, o design, as regras do jogo, a identidade visual
-e a documentação deste projeto são protegidos por direitos autorais.
+SuperQuiz ("Obra") é de propriedade exclusiva da Guaxim ("Titular"). Todos
+os direitos sobre o código-fonte, o design, as regras do jogo, a identidade
+visual, os textos e a documentação da Obra pertencem à Guaxim e a seus
+autores e titulares, Henrique Molinari e João Augusto de Freitas.
 
-Nenhuma licença, expressa ou implícita, é concedida sobre esta obra.
-Sem autorização prévia e por escrito do Autor, é PROIBIDO:
+Nenhuma licença, expressa ou implícita, é concedida sobre esta Obra.
+Sem autorização prévia e por escrito do Titular, é PROIBIDO:
 
-  1. copiar, reproduzir ou recriar o projeto, no todo ou em parte;
-  2. modificar o projeto ou criar obras derivadas ou que o imitem;
-  3. distribuir, sublicenciar, hospedar, publicar ou disponibilizar o projeto
+  1. copiar, reproduzir ou recriar a Obra, no todo ou em parte;
+  2. modificar a Obra ou criar obras derivadas ou que a imitem;
+  3. distribuir, sublicenciar, hospedar, publicar ou disponibilizar a Obra
      a terceiros, gratuitamente ou não;
-  4. usar o projeto, seu nome ou sua identidade visual para fins comerciais.
+  4. usar a Obra, seu nome ou sua identidade visual para fins comerciais.
 
-O acesso ao repositório ou à versão hospedada não transfere ao usuário
-nenhum desses direitos.
+O acesso público ao repositório ou o uso da versão hospedada não transfere
+ao usuário nenhum desses direitos.
 
-O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS DE
-QUALQUER TIPO. O AUTOR NÃO RESPONDE POR DANOS DECORRENTES DO SEU USO.
+A OBRA É FORNECIDA "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS DE QUALQUER
+TIPO. O TITULAR E OS AUTORES NÃO RESPONDEM POR DANOS DECORRENTES DO SEU USO.
 
 As dependências de terceiros seguem suas próprias licenças, listadas em
 docs/LICENCAS_TERCEIROS.md.
