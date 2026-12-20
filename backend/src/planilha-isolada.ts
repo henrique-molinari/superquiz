@@ -5,7 +5,7 @@
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { lerPlanilha, type ResultadoPlanilha } from './planilha.ts';
 
-const MARCA = 'superquis-planilha';
+const MARCA = 'superquiz-planilha';
 const LIMITE = { memoriaMb: 192, tempoMs: 8000 };
 
 const recusada: ResultadoPlanilha = {

@@ -1,4 +1,4 @@
-# Regras do superQuis
+# Regras do SuperQuiz
 
 Toda a pontuação, os poderes e o ranking são calculados no servidor.
 

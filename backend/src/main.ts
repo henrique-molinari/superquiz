@@ -20,7 +20,7 @@ try {
 }
 
 const publica = urlPublica(config, config.porta);
-console.log('superQuis no ar.');
+console.log('SuperQuiz no ar.');
 console.log(`  Telão (neste computador): http://localhost:${config.porta}/host`);
 console.log(`  Endereço para os celulares (QR): ${publica}`);
 if (process.env.RENDER && !config.senhaDono) {
