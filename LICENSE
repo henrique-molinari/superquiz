@@ -1,24 +1,39 @@
 Copyright (c) 2026 Guaxim. Todos os direitos reservados.
 
-SuperQuiz ("Obra") é de propriedade exclusiva da Guaxim ("Titular"). Todos
-os direitos sobre o código-fonte, o design, as regras do jogo, a identidade
-visual, os textos e a documentação da Obra pertencem à Guaxim e a seus
-autores e titulares, Henrique Molinari e João Augusto de Freitas.
+SuperQuiz é uma obra de propriedade da Guaxim. Todos os direitos sobre o
+código-fonte, o design, a interface, o nome, o logotipo, os textos, as
+regras do jogo e a ideia do projeto pertencem à Guaxim, e são exercidos
+integralmente por HENRIQUE MOLINARI e JOÃO AUGUSTO DE FREITAS.
 
-Nenhuma licença, expressa ou implícita, é concedida sobre esta Obra.
-Sem autorização prévia e por escrito do Titular, é PROIBIDO:
+ESTE PROJETO NÃO É SOFTWARE LIVRE NEM DE CÓDIGO ABERTO. Nenhuma licença de
+uso, cópia, modificação ou distribuição é concedida, expressa ou implícita,
+além das permissões abaixo.
 
-  1. copiar, reproduzir ou recriar a Obra, no todo ou em parte;
-  2. modificar a Obra ou criar obras derivadas ou que a imitem;
-  3. distribuir, sublicenciar, hospedar, publicar ou disponibilizar a Obra
-     a terceiros, gratuitamente ou não;
-  4. usar a Obra, seu nome ou sua identidade visual para fins comerciais.
+É PERMITIDO:
+  - Acessar e usar o site publicado (https://superquiz.guaxim.com/) para
+    jogar e criar as suas próprias sessões de quiz. As perguntas e imagens
+    que você envia continuam sendo suas.
+  - Ler o código-fonte neste repositório apenas para consulta pessoal.
 
-O acesso público ao repositório ou o uso da versão hospedada não transfere
-ao usuário nenhum desses direitos.
+É PROIBIDO, sem autorização prévia e por escrito de Henrique Molinari e
+João Augusto de Freitas:
+  - copiar, clonar para republicação, redistribuir ou publicar o código,
+    total ou parcialmente;
+  - copiar a ideia, o conceito, a interface ou o funcionamento do projeto
+    para criar produto igual ou semelhante;
+  - modificar, criar obras derivadas ou usar o projeto como base de outro;
+  - usar o projeto, o nome, o logotipo ou o design para fins comerciais;
+  - apresentar o projeto, ou parte dele, como de autoria de terceiros;
+  - usar o código ou o conteúdo para treinar sistemas de inteligência
+    artificial ou compor bases de dados.
 
-A OBRA É FORNECIDA "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIAS DE QUALQUER
-TIPO. O TITULAR E OS AUTORES NÃO RESPONDEM POR DANOS DECORRENTES DO SEU USO.
+O SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO. EM
+NENHUMA HIPÓTESE OS TITULARES SERÃO RESPONSÁVEIS POR DANOS DECORRENTES DO
+USO.
+
+A violação destes termos sujeita o infrator às medidas legais cabíveis,
+incluindo a Lei de Direitos Autorais (Lei 9.610/1998) e a Lei de Software
+(Lei 9.609/1998).
 
 As dependências de terceiros seguem suas próprias licenças, listadas em
 docs/LICENCAS_TERCEIROS.md.

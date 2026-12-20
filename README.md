@@ -172,8 +172,9 @@ Para reportar uma vulnerabilidade, leia a [política de segurança](SECURITY.md)
 
 **Copyright © 2026 Guaxim. Todos os direitos reservados.**
 
-O SuperQuiz é de propriedade exclusiva da Guaxim, e todos os direitos pertencem a seus autores, **Henrique Molinari** e **João Augusto de Freitas**. Este código, o design, as regras do jogo, a identidade visual e a documentação **não são software livre nem de código aberto**.
+O SuperQuiz é de propriedade da Guaxim, e todos os direitos são exercidos por **Henrique Molinari** e **João Augusto de Freitas**. Este projeto **não é software livre nem de código aberto**.
 
-Sem autorização prévia e por escrito da Guaxim, é proibido copiar, recriar, reproduzir, modificar, distribuir, sublicenciar, hospedar ou comercializar este projeto, no todo ou em parte, e também criar obras derivadas ou projetos que o imitem. Ver o repositório ou usar a versão hospedada não concede nenhum desses direitos.
+- **Permitido:** usar o site publicado para jogar e criar suas sessões, e ler o código apenas para consulta pessoal.
+- **Proibido, sem autorização por escrito:** copiar, recriar ou republicar o código, a ideia, a interface ou o funcionamento; criar obras derivadas; usar o nome, o logotipo ou o design para fins comerciais; usar o conteúdo para treinar sistemas de inteligência artificial.
 
 O texto completo está em [LICENSE](LICENSE).
