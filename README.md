@@ -13,7 +13,7 @@
 ![WebSocket](https://img.shields.io/badge/WebSocket-tempo%20real-35e0e8)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-red)
 
-[Visão geral](#visão-geral) · [Como rodar](#como-rodar) · [Configuração](#configuração) · [Planilha](#formato-da-planilha) · [Testes](#testes) · [Licença](#licença)
+[Visão geral](#visão-geral) · [Como rodar](#como-rodar) · [Configuração](#configuração) · [Planilha](#formato-da-planilha) · [Testes](#testes) · [Segurança](#segurança) · [Licença](#licença)
 
 </div>
 
@@ -164,12 +164,16 @@ web/js/boneco.js           desenho do boneco, usado no celular e no telão
 
 Licenças das dependências em [docs/LICENCAS_TERCEIROS.md](docs/LICENCAS_TERCEIROS.md).
 
+## Segurança
+
+Para reportar uma vulnerabilidade, leia a [política de segurança](SECURITY.md). Não abra issue pública.
+
 ## Licença
 
-**Copyright © 2026 Henrique Molinari. Todos os direitos reservados.**
+**Copyright © 2026 Guaxim. Todos os direitos reservados.**
 
-O SuperQuiz é de autoria e propriedade exclusiva de Henrique Molinari. Este código, o design, as regras do jogo, a identidade visual e a documentação **não são software livre nem de código aberto**.
+O SuperQuiz é de propriedade exclusiva da Guaxim, e todos os direitos pertencem a seus autores, **Henrique Molinari** e **João Augusto de Freitas**. Este código, o design, as regras do jogo, a identidade visual e a documentação **não são software livre nem de código aberto**.
 
-Sem autorização prévia e por escrito do autor, é proibido copiar, recriar, reproduzir, modificar, distribuir, sublicenciar, hospedar ou comercializar este projeto, no todo ou em parte, e também criar obras derivadas ou projetos que o imitem. A visualização do repositório e o uso da versão hospedada não concedem nenhum desses direitos.
+Sem autorização prévia e por escrito da Guaxim, é proibido copiar, recriar, reproduzir, modificar, distribuir, sublicenciar, hospedar ou comercializar este projeto, no todo ou em parte, e também criar obras derivadas ou projetos que o imitem. Ver o repositório ou usar a versão hospedada não concede nenhum desses direitos.
 
-O texto completo está em [LICENSE](LICENSE). Para pedir autorização, entre em contato com o autor.
+O texto completo está em [LICENSE](LICENSE).
