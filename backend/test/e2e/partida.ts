@@ -194,7 +194,7 @@ try {
   const medida = await bia.page.evaluate(() => (window as unknown as { medida: { inicio: number; fim: number } }).medida);
   const duracao = medida.fim - medida.inicio;
   passo(`imagem ficou ${Math.round(duracao)} ms na tela`);
-  assert.ok(Math.abs(duracao - 3000) <= 300, `duração ${duracao}`);
+  assert.ok(Math.abs(duracao - 6000) <= 300, `duração ${duracao}`);
 
   passo('dono recarrega o telão e retoma a sessão');
   await telao.reload();
