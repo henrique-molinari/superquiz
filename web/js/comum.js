@@ -15,6 +15,11 @@ export function h(etiqueta, atributos = {}, ...filhos) {
   return no;
 }
 
+/** Logotipo do jogo (imagem estática do próprio servidor). */
+export function logo() {
+  return h('h1', { class: 'logo' }, h('img', { src: '/img/nome.png', alt: 'SuperQuiz' }));
+}
+
 const ICONES = {
   escudo: 'M12 2 L21 5 V12 C21 17 17 21 12 23 C7 21 3 17 3 12 V5 Z',
   flecha: 'M3 21 L5 15 L7 17 L15 9 L12 6 L22 2 L18 12 L15 9 M15 9 L7 17 L9 19 Z',

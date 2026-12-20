@@ -1,7 +1,7 @@
 // Tela do dono e telão.
 
 import { TEMAS, TEMA_PADRAO, aplicarTema, coresDoTema } from './temas.js';
-import { h, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
+import { h, logo, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
 
 const CHAVE = 'superquiz:host';
 const app = document.getElementById('app');
@@ -40,7 +40,7 @@ function telaInicial(mensagem = '', pedirSenha = false) {
   const passo = (n, titulo, texto) => h('li', {},
     h('span', { class: 'passo-n' }, n), h('div', {}, h('strong', {}, titulo), h('span', {}, texto)));
   app.replaceChildren(h('section', { class: 'cartao inicio' },
-    h('h1', { class: 'logo' }, 'SuperQuiz'),
+    logo(),
     h('p', { class: 'lema' }, 'Quiz ao vivo: o telão mostra o ranking e cada jogador responde pelo celular.'),
     h('ol', { class: 'passos' },
       passo('1', 'Monte a sala', 'Envie sua planilha de perguntas.'),
@@ -162,7 +162,7 @@ function telaPreparo() {
   const zona = (entrada, titulo, dica) => h('label', { class: 'zona' },
     entrada, h('strong', {}, titulo), h('span', {}, dica));
   app.replaceChildren(h('section', { class: 'cartao preparo' },
-    h('h1', { class: 'logo' }, 'SuperQuiz'),
+    logo(),
     h('p', { class: 'lema' }, 'Prepare a sala em poucos passos.'),
     etapa('1', 'Baixe o modelo',
       h('p', { class: 'dica' }, 'Preencha com suas perguntas e respostas.'),
@@ -225,7 +225,7 @@ function telaLobby() {
   const temas = seletorDeTema();
   app.replaceChildren(h('div', { class: 'lobby' },
     h('aside', { class: 'cartao convite' },
-      h('h1', { class: 'logo' }, 'SuperQuiz'),
+      logo(),
       h('p', {}, 'Aponte a câmera do celular'),
       h('img', { class: 'qr', id: 'qr', src: `/qr/${sala.codigo}`, alt: 'QR code para entrar' }),
       h('p', { class: 'codigo', id: 'codigo' }, sala.codigo),
@@ -278,7 +278,7 @@ function telaJogo() {
     },
   }, 'Encerrar jogo');
   app.replaceChildren(h('div', { class: 'jogo' },
-    h('header', {}, h('h1', { class: 'logo' }, 'SuperQuiz'), situacao, encerrar),
+    h('header', {}, logo(), situacao, encerrar),
     placar,
     h('aside', { class: 'cartao' }, h('h2', {}, 'Acontecendo agora'), feed)));
 

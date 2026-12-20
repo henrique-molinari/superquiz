@@ -1,7 +1,7 @@
 // Tela do jogador (celular). O servidor decide a tela; aqui só se desenha.
 
 import { aplicarTema } from './temas.js';
-import { h, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
+import { h, logo, icone, avatar, atualizarAvatar, conectar, formatarTempo } from './comum.js';
 import { CORES, CHAPEUS, LUVAS, ROSTOS, CAMISAS, sortearBoneco } from './boneco-opcoes.js';
 
 const app = document.getElementById('app');
@@ -32,7 +32,7 @@ function mostrarEntradaDeCodigo(mensagem = '') {
       if (v) location.href = `/j/${encodeURIComponent(v)}`;
     },
   },
-  h('h1', { class: 'logo' }, 'SuperQuiz'),
+  logo(),
   mensagem && h('p', { class: 'alerta', id: 'mensagem' }, mensagem),
   h('label', { class: 'campo' }, 'Código que aparece no telão', campo),
   h('button', { class: 'botao grande' }, 'Entrar')));
@@ -277,7 +277,7 @@ function mensagemDeParada(texto) {
   topo.hidden = true;
   faixa.hidden = true;
   app.replaceChildren(h('section', { class: 'cartao inicio' },
-    h('h1', { class: 'logo' }, 'SuperQuiz'),
+    logo(),
     h('p', { class: 'alerta', id: 'mensagem' }, texto),
     h('a', { class: 'botao secundario', href: '/j' }, 'Digitar outro código')));
 }
