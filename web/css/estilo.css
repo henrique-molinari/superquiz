@@ -30,7 +30,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .logo { font-size: 2.2rem; font-weight: 900; letter-spacing: -.03em; color: var(--acento); }
 .cartao { background: var(--cartao); border-radius: 1.2rem; padding: 1.4rem; box-shadow: 0 10px 30px rgb(0 0 0 / .25); }
-.inicio { width: min(26rem, 92vw); margin: 10vh auto; text-align: center; }
+.inicio { width: min(30rem, 92vw); margin: 8vh auto; text-align: center; padding: 2rem 1.6rem; }
+.inicio .logo { font-size: 3.2rem; margin-bottom: .3rem; }
+.lema { color: var(--suave); font-size: 1.1rem; margin-bottom: 1.2rem; }
+.dica { color: var(--suave); font-size: .95rem; margin: .4rem 0 0; }
+.passos { display: grid; gap: .7rem; margin-bottom: 1.5rem; text-align: left; }
+.passos li { display: flex; align-items: center; gap: .8rem; background: var(--suave-fundo); border-radius: .9rem; padding: .7rem .9rem; }
+.passos li div { display: grid; }
+.passos li span:not(.passo-n) { color: var(--suave); font-size: .92rem; }
+.passo-n { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--acento); color: #fff; font-weight: 900; }
 .carregando { color: var(--sobre-fundo); text-align: center; margin-top: 20vh; font-size: 1.3rem; padding: 0 1rem; }
 .alerta { color: var(--errado); font-weight: 700; }
 .alerta:empty { display: none; }
@@ -73,8 +81,21 @@ input:not([type]), #nome, #campo-codigo, #senha {
 
 /* ---------- telão: preparo ---------- */
 .preparo { width: min(46rem, 94vw); margin: 2rem auto; }
-.preparo h2 { margin-top: 1.2rem; font-size: 1.1rem; }
-.resumo { font-size: 1.2rem; font-weight: 700; margin-top: 1rem; }
+.preparo { padding: 2rem; }
+.preparo .logo, .preparo .lema { text-align: center; }
+.etapa { display: flex; gap: 1rem; padding: 1rem 0; border-top: 1px solid #e6e7f3; }
+.etapa-corpo { flex: 1; min-width: 0; }
+.preparo h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.linha-botoes { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+.zona {
+  display: grid; justify-items: center; gap: .2rem; text-align: center; margin-top: .4rem; cursor: pointer;
+  border: 3px dashed var(--suave-borda); border-radius: 1rem; padding: 1.1rem; background: var(--suave-fundo);
+}
+.zona:hover, .zona:focus-within { border-color: var(--acento); }
+.zona span { color: var(--suave); font-size: .9rem; }
+.zona input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.preparo .botao.grande { margin-top: 1rem; }
+.resumo { font-size: 1.1rem; font-weight: 700; margin: .7rem 0 0; }
 .erros { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: .95rem; }
 .erros th, .erros td { border: 1px solid #dcdded; padding: .35rem .6rem; text-align: left; }
 

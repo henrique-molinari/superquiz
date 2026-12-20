@@ -1,4 +1,4 @@
-# Progresso do superQuis
+# Progresso do SuperQuiz
 
 Para retomar: todas as fases estão concluídas; restam os passos manuais e o que não foi verificado.
 
@@ -54,7 +54,7 @@ As respostas são escalonadas (30 ms entre jogadores) para o ranking esperado se
 
 | O quê | Por quê |
 |---|---|
-| Raiz do projeto é a pasta `superQuis`; o kit original ficou em `SuperQuis-kit/`, fora do git, assim como as regras locais e `referencias/` (via `.git/info/exclude`) | É a pasta aberta; o LEIAME do kit pede esses itens fora do git |
+| Raiz do projeto é a pasta `superQuis`; o kit original ficou em `SuperQuiz-kit/`, fora do git, assim como as regras locais e `referencias/` (via `.git/info/exclude`) | É a pasta aberta; o LEIAME do kit pede esses itens fora do git |
 | TypeScript executado direto pelo Node (remoção de tipos), `tsc` só confere | Sem etapa de build; `npm start` igual em qualquer sistema |
 | Testes com `node:test` | Sem dependência a mais |
 | `read-excel-file` para ler; modelo .xlsx escrito com `fflate` | `write-excel-file` trazia aviso no `npm audit` |

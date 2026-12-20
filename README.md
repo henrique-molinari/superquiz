@@ -1,10 +1,36 @@
-# superQuis
+<div align="center">
 
-Quiz multijogador em tempo real. O telão mostra o QR code e o ranking; cada pessoa joga pelo próprio celular, no seu ritmo. Foi dimensionado para 30 jogadores (o limite é 40 por sessão).
+<img src="docs/logo.svg" alt="Logo do SuperQuiz" width="120" height="120">
 
-![Lobby no telão](docs/capturas/01-lobby.png)
+# SuperQuiz
 
-## O que é preciso
+**Quiz multijogador em tempo real para telão e celular.**
+
+<a href="https://superquiz.guaxim.com/host"><img src="https://img.shields.io/badge/%E2%96%B6%20Acessar%20o%20projeto-superquiz.guaxim.com-2c64b6?style=for-the-badge" alt="Acessar o projeto hospedado"></a>
+
+![Node.js](https://img.shields.io/badge/Node.js-22.18%2B-339933?logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket-tempo%20real-35e0e8)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-red)
+
+[Visão geral](#visão-geral) · [Como rodar](#como-rodar) · [Configuração](#configuração) · [Planilha](#formato-da-planilha) · [Testes](#testes) · [Segurança](#segurança) · [Licença](#licença)
+
+</div>
+
+---
+
+## Visão geral
+
+O SuperQuiz transforma uma planilha de perguntas em um jogo ao vivo. O telão mostra o QR code e o ranking; cada pessoa joga pelo próprio celular, no seu ritmo. Foi dimensionado para 30 jogadores (o limite é 40 por sessão).
+
+- **Servidor como autoridade:** resposta correta, pontos, poderes e ranking existem só no servidor.
+- **Poderes:** a cada 3 acertos seguidos, escudo ou flecha.
+- **Sala personalizável:** paletas pastéis, imagens entre as perguntas e bonecos montados pelos jogadores.
+- **Sem dependência externa:** nada de CDN, tudo é servido localmente.
+
+![Lobby no telão](docs/capturas/01-lobby.png)![Lobby no telão](docs/capturas/01-lobby.png)
+
+## Requisitos
 
 - Node.js 22.18 ou mais novo (testado com o 24.19 LTS).
 - Um computador ligado ao telão e celulares na **mesma rede Wi-Fi**.
@@ -36,7 +62,7 @@ Antes do evento, faça um teste com um celular na rede que vai ser usada.
 
 - **Firewall do Windows:** na primeira execução o Windows pergunta se o Node.js pode receber conexões. Marque a rede em uso (privada ou pública) e permita. Se a pergunta não aparecer, rode em um PowerShell como administrador:
   ```powershell
-  New-NetFirewallRule -DisplayName "superQuis" -Direction Inbound -Protocol TCP -LocalPort 3000 -Action Allow
+  New-NetFirewallRule -DisplayName "SuperQuiz" -Direction Inbound -Protocol TCP -LocalPort 3000 -Action Allow
   ```
 - **Redes de escola, empresa ou convidados** costumam impedir que um aparelho enxergue o outro. Se o celular não abrir a página, use um roteador próprio ou o ponto de acesso de um celular.
 - **IP errado no QR** (VPN, várias placas de rede): defina `PUBLIC_URL`.
@@ -51,7 +77,7 @@ Copie `.env.example` para `.env`. Todas as variáveis são opcionais.
 | `HOST` | 0.0.0.0 | Interface em que o servidor escuta |
 | `PUBLIC_URL` | IP da rede local | Endereço colocado no QR, por exemplo `https://quiz.exemplo.com` |
 | `FEEDBACK_MS` | 1500 | Tempo da tela de certa/errada |
-| `IMAGEM_MS` | 3000 | Tempo de cada imagem |
+| `IMAGEM_MS` | 6000 | Tempo de cada imagem |
 | `SENHA_DONO` | vazio | Senha para criar sessões; defina sempre que publicar na internet |
 
 ## Publicar no Render (plano gratuito)
@@ -137,3 +163,18 @@ web/js/boneco.js           desenho do boneco, usado no celular e no telão
 ```
 
 Licenças das dependências em [docs/LICENCAS_TERCEIROS.md](docs/LICENCAS_TERCEIROS.md).
+
+## Segurança
+
+Para reportar uma vulnerabilidade, leia a [política de segurança](SECURITY.md). Não abra issue pública.
+
+## Licença
+
+**Copyright © 2026 Guaxim. Todos os direitos reservados.**
+
+O SuperQuiz é de propriedade da Guaxim, e todos os direitos são exercidos por **Henrique Molinari** e **João Augusto de Freitas**. Este projeto **não é software livre nem de código aberto**.
+
+- **Permitido:** usar o site publicado para jogar e criar suas sessões, e ler o código apenas para consulta pessoal.
+- **Proibido, sem autorização por escrito:** copiar, recriar ou republicar o código, a ideia, a interface ou o funcionamento; criar obras derivadas; usar o nome, o logotipo ou o design para fins comerciais; usar o conteúdo para treinar sistemas de inteligência artificial.
+
+O texto completo está em [LICENSE](LICENSE).

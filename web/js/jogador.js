@@ -10,7 +10,7 @@ const faixa = document.getElementById('conexao');
 const avisos = document.getElementById('avisos');
 
 const codigo = (location.pathname.split('/')[2] ?? '').toUpperCase();
-const CHAVE = `superquis:j:${codigo}`;
+const CHAVE = `superquiz:j:${codigo}`;
 
 let conexao = null;
 let eu = null;
@@ -32,7 +32,7 @@ function mostrarEntradaDeCodigo(mensagem = '') {
       if (v) location.href = `/j/${encodeURIComponent(v)}`;
     },
   },
-  h('h1', { class: 'logo' }, 'superQuis'),
+  h('h1', { class: 'logo' }, 'SuperQuiz'),
   mensagem && h('p', { class: 'alerta', id: 'mensagem' }, mensagem),
   h('label', { class: 'campo' }, 'Código que aparece no telão', campo),
   h('button', { class: 'botao grande' }, 'Entrar')));
@@ -277,7 +277,7 @@ function mensagemDeParada(texto) {
   topo.hidden = true;
   faixa.hidden = true;
   app.replaceChildren(h('section', { class: 'cartao inicio' },
-    h('h1', { class: 'logo' }, 'superQuis'),
+    h('h1', { class: 'logo' }, 'SuperQuiz'),
     h('p', { class: 'alerta', id: 'mensagem' }, texto),
     h('a', { class: 'botao secundario', href: '/j' }, 'Digitar outro código')));
 }

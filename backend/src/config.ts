@@ -41,7 +41,7 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     publicUrl: (env.PUBLIC_URL || env.RENDER_EXTERNAL_URL)?.trim().replace(/\/+$/, '') || null,
     senhaDono: env.SENHA_DONO?.trim() || null,
     feedbackMs: numero(env.FEEDBACK_MS, 1500),
-    imagemMs: numero(env.IMAGEM_MS, 3000),
+    imagemMs: numero(env.IMAGEM_MS, 6000),
   };
 }
 
